@@ -1,7 +1,6 @@
 package fileexplorer;
 
-import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
+import javax.swing.*;
 
 /**
  * Main: Application entry point for Desktop File Explorer.

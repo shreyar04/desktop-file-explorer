@@ -1,15 +1,13 @@
 package fileexplorer;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.*;
 import javax.swing.filechooser.FileSystemView;
 
 /**
- * FileUtils: Utility class containing reusable helper methods for file operations,
+ * FileUtils: Utility class containing reusable helper methods for file
+ * operations,
  * string formatting, calculations, and data conversions.
  *
  * Demonstrates Syllabus Concepts:
@@ -26,7 +24,8 @@ public class FileUtils {
     private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
     // Private constructor to prevent instantiation of utility class
-    private FileUtils() {}
+    private FileUtils() {
+    }
 
     /**
      * Method Overloading - Variant 1:
@@ -56,7 +55,8 @@ public class FileUtils {
     /**
      * Method Overloading - Variant 2:
      * Formats file size based on a File object.
-     * Returns empty or item count indicator for directories, or byte size for files.
+     * Returns empty or item count indicator for directories, or byte size for
+     * files.
      *
      * @param file The File object
      * @return Formatted string representation
@@ -101,7 +101,8 @@ public class FileUtils {
 
     /**
      * Extracts the extension from a file name.
-     * Demonstrates String manipulation methods: lastIndexOf, substring, toLowerCase.
+     * Demonstrates String manipulation methods: lastIndexOf, substring,
+     * toLowerCase.
      *
      * @param file The file to inspect
      * @return Extension in lowercase without dot, or empty string if none
@@ -123,7 +124,8 @@ public class FileUtils {
      * Uses Windows FileSystemView where possible, with fallback logic.
      *
      * @param file The file to check
-     * @return A readable description like "Folder", "Java Source File", "Text Document"
+     * @return A readable description like "Folder", "Java Source File", "Text
+     *         Document"
      */
     public static String getFileType(File file) {
         if (file == null || !file.exists()) {
@@ -145,32 +147,49 @@ public class FileUtils {
 
         String ext = getFileExtension(file);
         switch (ext) {
-            case "txt": return "Text Document";
-            case "java": return "Java Source File";
-            case "class": return "Java Bytecode File";
-            case "pdf": return "PDF Document";
+            case "txt":
+                return "Text Document";
+            case "java":
+                return "Java Source File";
+            case "class":
+                return "Java Bytecode File";
+            case "pdf":
+                return "PDF Document";
             case "doc":
-            case "docx": return "Microsoft Word Document";
+            case "docx":
+                return "Microsoft Word Document";
             case "xls":
-            case "xlsx": return "Microsoft Excel Worksheet";
+            case "xlsx":
+                return "Microsoft Excel Worksheet";
             case "ppt":
-            case "pptx": return "PowerPoint Presentation";
-            case "png": return "PNG Image";
+            case "pptx":
+                return "PowerPoint Presentation";
+            case "png":
+                return "PNG Image";
             case "jpg":
-            case "jpeg": return "JPEG Image";
-            case "gif": return "GIF Image";
+            case "jpeg":
+                return "JPEG Image";
+            case "gif":
+                return "GIF Image";
             case "zip":
             case "rar":
-            case "7z": return "Compressed Archive";
-            case "exe": return "Application";
+            case "7z":
+                return "Compressed Archive";
+            case "exe":
+                return "Application";
             case "html":
-            case "htm": return "HTML Document";
-            case "json": return "JSON File";
-            case "xml": return "XML Document";
+            case "htm":
+                return "HTML Document";
+            case "json":
+                return "JSON File";
+            case "xml":
+                return "XML Document";
             case "mp3":
-            case "wav": return "Audio File";
+            case "wav":
+                return "Audio File";
             case "mp4":
-            case "mkv": return "Video File";
+            case "mkv":
+                return "Video File";
             default:
                 return ext.isEmpty() ? "File" : ext.toUpperCase() + " File";
         }
@@ -197,7 +216,7 @@ public class FileUtils {
         }
         // Check for reserved Windows device names
         String upper = trimmed.toUpperCase();
-        String[] reservedNames = {"CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "LPT1", "LPT2", "LPT3"};
+        String[] reservedNames = { "CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "LPT1", "LPT2", "LPT3" };
         for (String res : reservedNames) {
             if (upper.equals(res) || upper.startsWith(res + ".")) {
                 return false;
@@ -211,7 +230,7 @@ public class FileUtils {
      * If file already exists, appends " - Copy" or " - Copy (2)".
      *
      * @param targetDirectory Directory where file will be placed
-     * @param baseName Desired file or folder name
+     * @param baseName        Desired file or folder name
      * @return A unique File that does not currently exist
      */
     public static File getUniqueDestinationFile(File targetDirectory, String baseName) {
@@ -244,7 +263,7 @@ public class FileUtils {
      * - Recursion for directory hierarchy
      * - Exception handling
      *
-     * @param source The source File or Directory
+     * @param source      The source File or Directory
      * @param destination The target File or Directory
      * @throws IOException If an I/O error occurs
      */
@@ -271,9 +290,10 @@ public class FileUtils {
                 parent.mkdirs();
             }
 
-            // Copy file using Java I/O Streams with buffer (College Syllabus: Streams & I/O)
+            // Copy file using Java I/O Streams with buffer (College Syllabus: Streams &
+            // I/O)
             try (FileInputStream inStream = new FileInputStream(source);
-                 FileOutputStream outStream = new FileOutputStream(destination)) {
+                    FileOutputStream outStream = new FileOutputStream(destination)) {
                 byte[] buffer = new byte[8192];
                 int length;
                 while ((length = inStream.read(buffer)) > 0) {
@@ -287,7 +307,8 @@ public class FileUtils {
 
     /**
      * Recursively deletes a file or directory.
-     * Essential for directories containing files, as standard File.delete() fails on non-empty dirs.
+     * Essential for directories containing files, as standard File.delete() fails
+     * on non-empty dirs.
      *
      * @param fileOrDir File or directory to delete
      * @return true if successfully deleted; false otherwise
@@ -320,7 +341,7 @@ public class FileUtils {
      * @return An array where index 0 = folder count, index 1 = file count
      */
     public static int[] countItems(File directory) {
-        int[] counts = new int[]{0, 0};
+        int[] counts = new int[] { 0, 0 };
         if (directory != null && directory.isDirectory()) {
             File[] items = directory.listFiles();
             if (items != null) {

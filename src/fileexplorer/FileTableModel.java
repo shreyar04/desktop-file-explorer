@@ -1,21 +1,21 @@
 package fileexplorer;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 import javax.swing.table.AbstractTableModel;
 
 /**
- * FileTableModel: Custom Table Model for the JTable that shows files and folders.
+ * FileTableModel: Custom Table Model for the JTable that shows files and
+ * folders.
  *
  * In Swing, JTable needs a "model" to get its data from.
- * We extend AbstractTableModel and override its methods to supply our file list.
+ * We extend AbstractTableModel and override its methods to supply our file
+ * list.
  *
  * Demonstrates Syllabus Concepts:
  * - Inheritance (extends AbstractTableModel)
- * - Method Overriding (@Override on getRowCount, getColumnCount, getValueAt, etc.)
+ * - Method Overriding (@Override on getRowCount, getColumnCount, getValueAt,
+ * etc.)
  * - Collections Framework (List, ArrayList, Collections.sort)
  * - Interface (Comparator<File>) via Anonymous Inner Class
  * - Encapsulation (private fileList, public methods to access it)
@@ -25,14 +25,14 @@ public class FileTableModel extends AbstractTableModel {
 
     // Array of column header names displayed at the top of the JTable
     private static final String[] COLUMN_NAMES = {
-        "Name", "Type", "Size", "Date Modified"
+            "Name", "Type", "Size", "Date Modified"
     };
 
     // The list of File objects currently displayed in the table
     private List<File> fileList;
 
     // Tracks the last sort so we can re-sort after refreshing the list
-    private int currentSortColumn = -1;  // -1 means no sort applied yet
+    private int currentSortColumn = -1; // -1 means no sort applied yet
     private boolean isAscending = true;
 
     /**
@@ -117,13 +117,13 @@ public class FileTableModel extends AbstractTableModel {
         File file = fileList.get(rowIndex);
         switch (columnIndex) {
             case 0:
-                return file;                        // Name column: returns File (renderer shows icon + name)
+                return file; // Name column: returns File (renderer shows icon + name)
             case 1:
                 return FileUtils.getFileType(file); // Type column: "File Folder", "Text Document", etc.
             case 2:
-                return FileUtils.formatSize(file);  // Size column: "1.23 MB" or "<DIR>"
+                return FileUtils.formatSize(file); // Size column: "1.23 MB" or "<DIR>"
             case 3:
-                return FileUtils.formatDate(file);  // Date column: "2026-11-17 10:30:00"
+                return FileUtils.formatDate(file); // Date column: "2026-11-17 10:30:00"
             default:
                 return "";
         }
@@ -140,10 +140,10 @@ public class FileTableModel extends AbstractTableModel {
      * Folders always appear before files, then we sort by the chosen column.
      *
      * Demonstrates:
-     * - Collections.sort()       — sorts the ArrayList in place
-     * - Comparator<File>         — an interface that defines comparison logic
-     * - Anonymous Inner Class    — we implement Comparator inline here
-     * - Long.compare()           — Wrapper class method for comparing long values
+     * - Collections.sort() — sorts the ArrayList in place
+     * - Comparator<File> — an interface that defines comparison logic
+     * - Anonymous Inner Class — we implement Comparator inline here
+     * - Long.compare() — Wrapper class method for comparing long values
      *
      * @param columnIndex Which column to sort by (0=Name, 1=Type, 2=Size, 3=Date)
      * @param ascending   true = A-Z or smallest first; false = Z-A or largest first
@@ -161,7 +161,7 @@ public class FileTableModel extends AbstractTableModel {
                     return -1; // f1 (folder) comes first
                 }
                 if (!f1.isDirectory() && f2.isDirectory()) {
-                    return 1;  // f2 (folder) comes first
+                    return 1; // f2 (folder) comes first
                 }
 
                 // Both are same type — compare by the chosen column
@@ -211,4 +211,3 @@ public class FileTableModel extends AbstractTableModel {
         return isAscending;
     }
 }
-
