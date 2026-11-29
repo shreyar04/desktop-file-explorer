@@ -5,19 +5,6 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 import javax.swing.filechooser.FileSystemView;
 
-/**
- * FileUtils: Utility class containing reusable helper methods for file
- * operations,
- * string formatting, calculations, and data conversions.
- *
- * Demonstrates Syllabus Concepts:
- * - Method Overloading (formatSize, formatDate)
- * - String Handling (substring, lastIndexOf, trim, toLowerCase)
- * - Static Methods and Constants
- * - Java I/O Streams and NIO (FileInputStream, FileOutputStream, Files)
- * - Exception Handling (try-catch, IOException)
- * - Wrapper Classes (Long, Integer)
- */
 public class FileUtils {
 
     // Date format for displaying file timestamps consistently
@@ -28,9 +15,6 @@ public class FileUtils {
     }
 
     /**
-     * Method Overloading - Variant 1:
-     * Formats raw byte count into human-readable units (Bytes, KB, MB, GB).
-     *
      * @param bytes Number of bytes as a long primitive
      * @return Formatted string (e.g., "1.45 MB", "512 KB")
      */
@@ -53,11 +37,6 @@ public class FileUtils {
     }
 
     /**
-     * Method Overloading - Variant 2:
-     * Formats file size based on a File object.
-     * Returns empty or item count indicator for directories, or byte size for
-     * files.
-     *
      * @param file The File object
      * @return Formatted string representation
      */
@@ -99,12 +78,9 @@ public class FileUtils {
         return formatDate(file.lastModified());
     }
 
-    /**
-     * Extracts the extension from a file name.
-     * Demonstrates String manipulation methods: lastIndexOf, substring,
-     * toLowerCase.
-     *
+    /*
      * @param file The file to inspect
+     * 
      * @return Extension in lowercase without dot, or empty string if none
      */
     public static String getFileExtension(File file) {

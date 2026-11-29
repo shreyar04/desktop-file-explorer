@@ -4,23 +4,6 @@ import java.io.*;
 import java.util.*;
 import javax.swing.table.AbstractTableModel;
 
-/**
- * FileTableModel: Custom Table Model for the JTable that shows files and
- * folders.
- *
- * In Swing, JTable needs a "model" to get its data from.
- * We extend AbstractTableModel and override its methods to supply our file
- * list.
- *
- * Demonstrates Syllabus Concepts:
- * - Inheritance (extends AbstractTableModel)
- * - Method Overriding (@Override on getRowCount, getColumnCount, getValueAt,
- * etc.)
- * - Collections Framework (List, ArrayList, Collections.sort)
- * - Interface (Comparator<File>) via Anonymous Inner Class
- * - Encapsulation (private fileList, public methods to access it)
- * - Arrays (COLUMN_NAMES String array)
- */
 public class FileTableModel extends AbstractTableModel {
 
     // Array of column header names displayed at the top of the JTable
@@ -75,8 +58,6 @@ public class FileTableModel extends AbstractTableModel {
         return null;
     }
 
-    // ---- AbstractTableModel methods that JTable calls to build itself ----
-
     @Override
     public int getRowCount() {
         return fileList.size();
@@ -104,10 +85,6 @@ public class FileTableModel extends AbstractTableModel {
         return String.class; // Other columns return plain text
     }
 
-    /**
-     * Returns the display value for a specific cell in the table.
-     * JTable calls this for every visible cell.
-     */
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         if (rowIndex < 0 || rowIndex >= fileList.size()) {
@@ -135,18 +112,10 @@ public class FileTableModel extends AbstractTableModel {
         return false;
     }
 
-    /**
-     * Sorts the file list by the given column.
-     * Folders always appear before files, then we sort by the chosen column.
-     *
-     * Demonstrates:
-     * - Collections.sort() — sorts the ArrayList in place
-     * - Comparator<File> — an interface that defines comparison logic
-     * - Anonymous Inner Class — we implement Comparator inline here
-     * - Long.compare() — Wrapper class method for comparing long values
-     *
+    /*
      * @param columnIndex Which column to sort by (0=Name, 1=Type, 2=Size, 3=Date)
-     * @param ascending   true = A-Z or smallest first; false = Z-A or largest first
+     * 
+     * @param ascending true = A-Z or smallest first; false = Z-A or largest first
      */
     public void sort(int columnIndex, boolean ascending) {
         this.currentSortColumn = columnIndex;

@@ -12,20 +12,6 @@ import javax.swing.event.*;
 import javax.swing.filechooser.FileSystemView;
 import javax.swing.table.*;
 
-/**
- * FileExplorerFrame: Modern, full-featured Windows-style File Explorer GUI.
- *
- * Demonstrates Syllabus Concepts:
- * - Inheritance (extends JFrame)
- * - Interfaces (implements ActionListener)
- * - Event Handling and Adapter Classes (MouseAdapter, KeyAdapter)
- * - Layout Managers (BorderLayout, FlowLayout, BoxLayout)
- * - Swing Components (JFrame, JTable, JSplitPane, JToolBar, JPopupMenu, etc.)
- * - Keyboard Shortcuts via KeyAdapter (Adapter Class pattern)
- * - Robust Exception Handling with User Dialogs
- * - Inner Classes (SidebarItem static inner class)
- * - Anonymous Classes (ActionListener, ListSelectionListener implementations)
- */
 public class FileExplorerFrame extends JFrame implements ActionListener {
 
     // Core Business Logic Manager and Table Model
@@ -94,9 +80,8 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
     private static final Color COLOR_BORDER = new Color(218, 222, 229);
     private static final Color COLOR_SIDEBAR_BG = new Color(248, 249, 250);
 
-    /**
+    /*
      * Constructor initializes managers, layout, components, and event bindings.
-     * Also loads the application icon from resources or the filesystem.
      */
     public FileExplorerFrame() {
         super("Desktop File Explorer");
@@ -111,11 +96,8 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         navigateTo(fileManager.getCurrentDirectory());
     }
 
-    /**
+    /*
      * Loads the application icon for the window title bar and taskbar.
-     * Looks for icon.png in the resources/ folder next to the project root.
-     * Demonstrates: Java I/O (ImageIO.read), Exception Handling (try-catch),
-     * and the java.io.File class.
      */
     private void loadApplicationIcon() {
         // Try a few common locations where the icon may be stored
@@ -141,7 +123,7 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         // fine
     }
 
-    /**
+    /*
      * Constructs the primary GUI layout and window settings.
      */
     private void initializeUI() {
@@ -181,7 +163,7 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         createContextMenus();
     }
 
-    /**
+    /*
      * Constructs the Top Navigation Bar containing navigation buttons,
      * the Location Address Bar, and the Search Bar.
      */
@@ -289,7 +271,7 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         return navPanel;
     }
 
-    /**
+    /*
      * Constructs the Toolbar containing all primary file operations:
      * New Folder, Cut, Copy, Paste, Rename, Delete, Properties, and Sort dropdown.
      */
@@ -545,7 +527,7 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         return sidebar;
     }
 
-    /**
+    /*
      * Constructs the Center File Table Panel using JTable backed by FileTableModel.
      */
     private JPanel createTablePanel() {
@@ -726,9 +708,7 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
     }
 
     /**
-     * Constructs both Right-Click Context Menus:
-     * 1. Item Context Menu (when clicking a file or folder row)
-     * 2. Background Context Menu (when clicking empty space)
+     * Constructs both Right-Click Context Menus
      */
     private void createContextMenus() {
         // --- 1. Item Context Menu ---
@@ -890,25 +870,6 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         }
     }
 
-    /**
-     * Registers keyboard shortcuts using a simple KeyAdapter on the file table.
-     * This demonstrates Adapter Classes from the college syllabus.
-     *
-     * Shortcuts:
-     * Enter - Open selected file or folder
-     * F2 - Rename selected item
-     * F5 - Refresh current view
-     * Delete - Delete selected item
-     * Ctrl + C - Copy selected item
-     * Ctrl + X - Cut / Move selected item
-     * Ctrl + V - Paste item from clipboard
-     * Ctrl+Shift+N - Create new folder
-     * Ctrl + F - Focus search box
-     * Alt + Enter - Show properties
-     * Alt + Left - Go back in navigation history
-     * Alt + Right - Go forward in navigation history
-     * Alt + Up - Go to parent directory
-     */
     private void setupKeyboardShortcuts() {
         // KeyAdapter is a Swing Adapter Class (college syllabus: Section C - Adapter
         // Classes)
@@ -975,11 +936,8 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
     }
 
     /**
-     * Primary Navigation Method:
-     * Validates target directory, updates FileManager state, and refreshes the
-     * view.
-     * Fixes Bug 1 (Drive and Folder Navigation).
-     *
+     * Primary Navigation Method
+     * 
      * @param directory Target Directory to navigate into
      */
     public void navigateTo(File directory) {
@@ -1160,10 +1118,6 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         refreshCurrentView();
     }
 
-    // ==========================================
-    // File Operations Handlers
-    // ==========================================
-
     /**
      * Feature 3: Create Folder
      */
@@ -1324,10 +1278,6 @@ public class FileExplorerFrame extends JFrame implements ActionListener {
         }
         FileProperties.showDialog(this, selected);
     }
-
-    // ==========================================
-    // Event Dispatching (ActionListener Implementation)
-    // ==========================================
 
     @Override
     public void actionPerformed(ActionEvent e) {

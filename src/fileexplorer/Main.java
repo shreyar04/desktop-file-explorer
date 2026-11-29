@@ -2,15 +2,6 @@ package fileexplorer;
 
 import javax.swing.*;
 
-/**
- * Main: Application entry point for Desktop File Explorer.
- *
- * Demonstrates Syllabus Concepts:
- * - Application lifecycle and main method
- * - Exception Handling (try-catch for LookAndFeel)
- * - Java Swing Event Dispatch Thread (SwingUtilities.invokeLater)
- * - Anonymous Class / Lambda execution for thread safety
- */
 public class Main {
 
     public static void main(String[] args) {

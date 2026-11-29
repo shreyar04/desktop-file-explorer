@@ -1,27 +1,54 @@
-# Compiled bytecode
-out/
-bin/
+# Compiled Java Bytecode
 *.class
+bin/
+out/
+build/
+target/
 
-# IDE & Editor files
+# Package Files / Binaries / Archives
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+dist/
+installer/
+
+# JVM Crash Logs & Memory Dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDE & Editor Configurations
 .idea/
 *.iml
+*.iws
+*.ipr
 .vscode/
 .settings/
 .project
 .classpath
+.metadata/
+*.sublime-project
+*.sublime-workspace
+.nb-cache/
+nbproject/private/
 
-# OS generated files
+# Operating System Files
 Thumbs.db
 Desktop.ini
 .DS_Store
+ehthumbs.db
+$RECYCLE.BIN/
 
-# Temporary logs & test artifacts
-*.log
+# Backups & Temporary Files
+*.bak
+*.swp
+*~
+backup_recovery/
 test_temp_sandbox/
-
-# Build artifacts (keep source; exclude binaries from version control)
-DesktopFileExplorer.jar
-MANIFEST.MF
-dist/
-installer/
+empty_temp/
+dist_temp/
+temp_cut/
+Submission/
